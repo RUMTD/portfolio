@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ruben-djakou.netlify.app/sitemap.xml
