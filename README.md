@@ -69,3 +69,5 @@ les projets est au même endroit. Voir [`docs/GUIDE.md`](docs/GUIDE.md) pour le 
 cd backend && mvn verify                       # unitaires + web + intégration
 cd frontend && npx ng test --watch=false       # Vitest
 ```
+## Lien vers le portfolio
+https://ruben-djakou.netlify.app/
