@@ -1,0 +1,11 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Secrets et environnement
+.env
+docs/
+# Générés
+*.log
+logs/

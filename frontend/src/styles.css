@@ -1,0 +1,42 @@
+/* Jetons de design : toutes les couleurs passent par ces variables. */
+:root {
+  --paper: #eef1f4;       /* fond gris-bleu clair, celui d'une console d'intégration */
+  --paper-deep: #e3e8ee;
+  --card: #f8fafb;
+  --ink: #17202b;         /* texte */
+  --ink-soft: #3a4656;
+  --slate: #5b6778;       /* texte secondaire */
+  --rule: #d3d9e1;
+  --rule-strong: #aeb7c3;
+  --cobalt: #2a55c9;      /* liens, actif */
+  --pass: #2e8a63;        /* "build vert" = compétence prouvée */
+  --pass-soft: #d6ece2;
+  --pass-ink: #1d5e42;
+  --empty: #d3d9e1;       /* compétence à prouver */
+  --fail: #b3362c;
+
+  color-scheme: light;
+  font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+a { color: var(--cobalt); text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+.page-head { padding: 3rem 0 1.5rem; }
+.page-head h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.02em; line-height: 1.1; margin: 0 0 .6rem; }
+.page-head p { max-width: 60ch; margin: 0; color: var(--ink-soft); }
+
+.section-title { font-size: 1.1rem; font-weight: 650; margin: 0 0 .6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

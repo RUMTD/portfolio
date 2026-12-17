@@ -1,0 +1,19 @@
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="name" routerLink="/">Ruben Magdiel DJAKOU TCHUETKA</a>
+    <nav aria-label="Navigation principale">
+      <a routerLink="/projets" routerLinkActive="active">Projets</a>
+      <a routerLink="/competences" routerLinkActive="active">Compétences</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" class="wrap">
+  <router-outlet />
+</main>
+
+<footer class="wrap site-footer">
+  <p>© {{ year }} Ruben Magdiel DJAKOU TCHUETKA. Spring Boot et Angular, code source sur GitHub.</p>
+</footer>

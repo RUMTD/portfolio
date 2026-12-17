@@ -1,0 +1,37 @@
+# Configuration par défaut = environnement de DEV.
+# H2 en mémoire : aucune installation nécessaire, la base est recréée à chaque démarrage
+# et remplie par les migrations Flyway (V1 = schéma, V2 = données).
+spring:
+  application:
+    name: portfolio-api
+  datasource:
+    url: jdbc:h2:mem:portfolio;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+  jpa:
+    # Le schéma est géré par Flyway, JAMAIS par Hibernate.
+    # "validate" fait échouer le démarrage si les entités ne correspondent pas aux tables.
+    hibernate:
+      ddl-auto: validate
+    # Désactivé volontairement : pas d'accès base pendant la sérialisation JSON.
+    open-in-view: false
+    properties:
+      hibernate:
+        # Charge les collections LAZY par paquets de 50 au lieu d'une requête par ligne (problème N+1).
+        default_batch_fetch_size: 50
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  cors:
+    allowed-origins: http://localhost:4200
