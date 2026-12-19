@@ -6,10 +6,10 @@ import { Component, input } from '@angular/core';
   template: `
     @if (error()) {
       <p class="error" role="alert">
-        L'API ne répond pas. Le contenu n'a pas pu être chargé. Réessaie dans une minute.
+        Le serveur ne répond pas pour le moment. Recharge la page dans une minute.
       </p>
     } @else if (loading()) {
-      <p class="loading" aria-live="polite">Chargement…</p>
+      <p class="loading" aria-live="polite">Chargement… Si c'est la première visite depuis un moment, le serveur se réveille (jusqu'à une minute).</p>
     }
   `,
   styles: `
