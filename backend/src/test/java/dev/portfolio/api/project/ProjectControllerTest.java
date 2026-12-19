@@ -34,7 +34,7 @@ class ProjectControllerTest {
     void getProjects_returnsJsonList() throws Exception {
         when(projectService.findAll(null, null)).thenReturn(List.of(
                 new ProjectSummary("ecomove-platform", "EcoMove", "Covoiturage", ProjectContext.ACADEMIQUE,
-                        true, null, LocalDate.of(2026, 3, 8), List.of("Java"), List.of("BC03"))));
+                        true, null, LocalDate.of(2026, 3, 8), List.of("Java"), List.of("BC03"), null)));
 
         mockMvc.perform(get("/api/v1/projects"))
                 .andExpect(status().isOk())

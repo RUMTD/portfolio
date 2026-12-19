@@ -67,6 +67,27 @@ public class Project {
     @OrderColumn(name = "sort_order")
     @Column(name = "content", nullable = false, length = 500)
     private List<String> highlights = new ArrayList<>();
+    // --- Étude de cas ---
+
+    /** Le problème à résoudre, en une ou deux phrases. */
+    @Column(length = 1000)
+    private String challenge;
+
+    /** Ce que j'ai fait personnellement (seul, en équipe, quelle partie). */
+    @Column(length = 300)
+    private String role;
+
+    /** Chiffres clés affichés en bandeau. */
+    @ElementCollection
+    @CollectionTable(name = "project_metric", joinColumns = @JoinColumn(name = "project_id"))
+    @OrderColumn(name = "sort_order")
+    private List<ProjectMetric> metrics = new ArrayList<>();
+
+    /** Étapes du schéma "Comment ça marche". */
+    @ElementCollection
+    @CollectionTable(name = "project_step", joinColumns = @JoinColumn(name = "project_id"))
+    @OrderColumn(name = "sort_order")
+    private List<ProjectStep> steps = new ArrayList<>();
 
     protected Project() {
     }
@@ -86,4 +107,8 @@ public class Project {
     public Set<Technology> getTechnologies() { return technologies; }
     public Set<ProjectCompetence> getCompetences() { return competences; }
     public List<String> getHighlights() { return highlights; }
+    public String getChallenge() { return challenge; }
+    public String getRole() { return role; }
+    public List<ProjectMetric> getMetrics() { return metrics; }
+    public List<ProjectStep> getSteps() { return steps; }
 }

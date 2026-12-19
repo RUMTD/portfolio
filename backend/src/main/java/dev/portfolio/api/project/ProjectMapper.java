@@ -1,8 +1,10 @@
 package dev.portfolio.api.project;
 
 import dev.portfolio.api.project.dto.ProjectDtos.CompetenceEvidence;
+import dev.portfolio.api.project.dto.ProjectDtos.Metric;
 import dev.portfolio.api.project.dto.ProjectDtos.ProjectDetail;
 import dev.portfolio.api.project.dto.ProjectDtos.ProjectSummary;
+import dev.portfolio.api.project.dto.ProjectDtos.Step;
 import dev.portfolio.api.project.dto.ProjectDtos.TechnologyDto;
 import dev.portfolio.api.technology.Technology;
 
@@ -29,7 +31,8 @@ final class ProjectMapper {
                 .sorted()
                 .toList();
         return new ProjectSummary(p.getSlug(), p.getTitle(), p.getTagline(), p.getContext(),
-                p.isFeatured(), p.getStartDate(), p.getEndDate(), technologies, blocks);
+                p.isFeatured(), p.getStartDate(), p.getEndDate(), technologies, blocks,
+                p.getMetrics().stream().findFirst().map(ProjectMapper::toMetric).orElse(null));
     }
 
     static ProjectDetail toDetail(Project p) {
@@ -47,6 +50,13 @@ final class ProjectMapper {
                 .toList();
         return new ProjectDetail(p.getSlug(), p.getTitle(), p.getTagline(), p.getDescription(),
                 p.getContext(), p.getStartDate(), p.getEndDate(), p.getRepositoryUrl(), p.getDemoUrl(),
-                List.copyOf(p.getHighlights()), technologies, competences);
+                List.copyOf(p.getHighlights()), technologies, competences,
+                p.getChallenge(), p.getRole(),
+                p.getMetrics().stream().map(ProjectMapper::toMetric).toList(),
+                p.getSteps().stream().map(s -> new Step(s.title(), s.detail())).toList());
+    }
+
+    private static Metric toMetric(ProjectMetric m) {
+        return new Metric(m.value(), m.label());
     }
 }

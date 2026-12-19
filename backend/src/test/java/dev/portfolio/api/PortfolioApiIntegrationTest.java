@@ -56,4 +56,15 @@ class PortfolioApiIntegrationTest {
                 .andExpect(jsonPath("$", hasSize(5)))
                 .andExpect(jsonPath("$[0].code").value("BC01"));
     }
+    @Test
+    void projectDetail_isACaseStudy() throws Exception {
+        mockMvc.perform(get("/api/v1/projects/plateforme-big-data"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.challenge").exists())
+                .andExpect(jsonPath("$.role").exists())
+                .andExpect(jsonPath("$.metrics[0].value").value("5"))
+                .andExpect(jsonPath("$.metrics[0].label").value("DataNodes HDFS"))
+                .andExpect(jsonPath("$.steps", hasSize(4)))
+                .andExpect(jsonPath("$.steps[1].title").value("Bronze"));
+    }
 }

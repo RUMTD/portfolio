@@ -28,7 +28,8 @@ public final class ProjectDtos {
             LocalDate startDate,
             LocalDate endDate,
             List<String> technologies,
-            List<String> blocks
+            List<String> blocks,
+            Metric headline
     ) {
     }
 
@@ -45,8 +46,20 @@ public final class ProjectDtos {
             String demoUrl,
             List<String> highlights,
             List<TechnologyDto> technologies,
-            List<CompetenceEvidence> competences
+            List<CompetenceEvidence> competences,
+            String challenge,
+            String role,
+            List<Metric> metrics,
+            List<Step> steps
     ) {
+    }
+
+    /** Chiffre clé : "5" + "DataNodes HDFS". */
+    public record Metric(String value, String label) {
+    }
+
+    /** Étape du schéma "Comment ça marche". */
+    public record Step(String title, String detail) {
     }
 
     public record TechnologyDto(String name, TechnologyCategory category) {
