@@ -1,53 +1,57 @@
 import { Component, inject, signal } from '@angular/core';
+import { BLOCK_COLOR, BLOCK_NAME } from '../../core/labels';
 import { PortfolioApi } from '../../core/portfolio-api';
 import { LoadState } from '../../shared/load-state';
-import { ProjectRow } from '../../shared/project-row';
+import { ProjectCard } from '../../shared/project-card';
 
 @Component({
   selector: 'app-project-list',
-  imports: [ProjectRow, LoadState],
+  imports: [ProjectCard, LoadState],
   template: `
-    <header class="page-head">
+    <header class="page-head rise">
       <h1>Projets</h1>
-      <p>Filtre par bloc de compétences pour voir quels projets le démontrent.</p>
+      <p>Chaque projet est raconté comme une étude de cas : le défi, mon rôle, comment ça marche et ce que ça prouve.
+         Filtre par bloc de compétences pour voir quels projets le démontrent.</p>
     </header>
 
     <div class="filters" role="group" aria-label="Filtrer par bloc">
-      @for (b of blocks; track b.code) {
-        <button type="button" [attr.aria-pressed]="block() === b.code" (click)="toggle(b.code)" [title]="b.title">
-          {{ b.code }}
+      <button type="button" [attr.aria-pressed]="block() === null" (click)="block.set(null)">Tous</button>
+      @for (b of blocks; track b) {
+        <button type="button" [attr.aria-pressed]="block() === b" (click)="toggle(b)" [style.--c]="color(b)">
+          <span class="dot" aria-hidden="true"></span>{{ b }} · {{ name(b) }}
         </button>
       }
     </div>
 
-    <app-load-state [loading]="projects.isLoading()" [error]="projects.error()" />
+    <app-load-state [loading]="projects.isLoading()" [error]="projects.error()" [skeleton]="true" />
     @if (projects.hasValue()) {
-      @for (p of projects.value(); track p.slug) {
-        <app-project-row [project]="p" />
-      } @empty {
-        <p class="empty">Aucun projet ne couvre encore ce bloc. C'est le prochain à construire.</p>
-      }
+      <div class="card-grid">
+        @for (p of projects.value(); track p.slug; let i = $index) {
+          <app-project-card class="rise" [style.animation-delay.ms]="i * 60" [project]="p" />
+        } @empty {
+          <p class="empty">Aucun projet ne couvre encore ce bloc. C'est le prochain à construire.</p>
+        }
+      </div>
     }
   `,
   styles: `
-    .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.8rem; }
     button {
-      font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
-      background: transparent; color: var(--ink); border: 1px solid var(--rule-strong);
-      padding: .35rem .75rem; border-radius: 4px;
+      --c: var(--ink);
+      display: inline-flex; align-items: center; gap: .45rem;
+      font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer;
+      background: var(--card); color: var(--ink-soft); border: 1px solid var(--rule-strong);
+      padding: .4rem .85rem; border-radius: 999px; transition: all .15s ease;
     }
-    button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .empty { color: var(--slate); padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+    button:hover { border-color: var(--c); color: var(--ink); }
+    button[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: #fff; }
+    .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); }
+    button[aria-pressed='true'] .dot { background: #fff; }
+    .empty { grid-column: 1 / -1; color: var(--slate); padding: 1.4rem 0; }
   `,
 })
 export default class ProjectList {
-  protected readonly blocks = [
-    { code: 'BC01', title: 'Concevoir et modéliser l’architecture logicielle' },
-    { code: 'BC02', title: 'Manager les projets numériques' },
-    { code: 'BC03', title: 'Intégration et déploiement continu' },
-    { code: 'BC04', title: 'Cloud computing' },
-    { code: 'BC05', title: 'Données décisionnelles et IA' },
-  ];
+  protected readonly blocks = ['BC01', 'BC02', 'BC03', 'BC04', 'BC05'];
 
   // Quand ce signal change, httpResource relance la requête avec ?block=...
   protected readonly block = signal<string | null>(null);
@@ -56,4 +60,7 @@ export default class ProjectList {
   protected toggle(code: string) {
     this.block.update((current) => (current === code ? null : code));
   }
+
+  protected color(code: string) { return BLOCK_COLOR[code]; }
+  protected name(code: string) { return BLOCK_NAME[code]; }
 }

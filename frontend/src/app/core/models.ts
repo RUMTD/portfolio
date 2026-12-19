@@ -16,6 +16,17 @@ export interface ProjectSummary {
   endDate: string | null;
   technologies: string[];
   blocks: string[];
+  /** Premier chiffre clé du projet, affiché sur sa carte (null s'il n'y en a pas). */
+  headline: Metric | null;
+}
+export interface Metric {
+  value: string;
+  label: string;
+}
+
+export interface Step {
+  title: string;
+  detail: string | null;
 }
 
 export interface Technology {
@@ -43,6 +54,10 @@ export interface ProjectDetail {
   highlights: string[];
   technologies: Technology[];
   competences: CompetenceEvidence[];
+  challenge: string | null;
+  role: string | null;
+  metrics: Metric[];
+  steps: Step[];
 }
 
 export interface ProjectRef {

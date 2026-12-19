@@ -2,7 +2,10 @@
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="name" routerLink="/">Ruben Magdiel DJAKOU TCHUETKA</a>
+    <a class="name" routerLink="/">
+      <span class="logo" aria-hidden="true">RD</span>
+      <span class="name-text">Ruben Djakou</span>
+    </a>
     <nav aria-label="Navigation principale">
       <a routerLink="/projets" routerLinkActive="active">Projets</a>
       <a routerLink="/competences" routerLinkActive="active">Compétences</a>
@@ -14,6 +17,12 @@
   <router-outlet />
 </main>
 
-<footer class="wrap site-footer">
-  <p>© {{ year }} Ruben Magdiel DJAKOU TCHUETKA. Spring Boot et Angular, code source sur GitHub.</p>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>© {{ year }} Ruben Magdiel DJAKOU TCHUETKA</p>
+    <p class="links">
+      <a href="https://github.com/RUMTD" rel="noopener">GitHub</a>
+      <a href="https://gitlab.com/djakoumagdiel" rel="noopener">GitLab</a>
+    </p>
+  </div>
 </footer>

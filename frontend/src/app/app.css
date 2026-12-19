@@ -1,22 +1,35 @@
 .skip {
   position: absolute; left: -999px; top: .5rem;
-  background: var(--ink); color: var(--paper); padding: .5rem .8rem; border-radius: 4px;
+  background: var(--ink); color: #fff; padding: .5rem .8rem; border-radius: 6px;
 }
 .skip:focus { left: .5rem; z-index: 10; }
 
 .site-header {
   position: sticky; top: 0; z-index: 5;
-  background: rgb(238 241 244 / .92); backdrop-filter: blur(6px);
+  background: rgb(245 247 251 / .85); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
 }
-.bar { display: flex; align-items: center; justify-content: space-between; height: 3.8rem; }
-.name { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
-nav { display: flex; gap: 1.6rem; }
-nav a { color: var(--ink-soft); text-decoration: none; font-weight: 550; padding: .3rem 0; border-bottom: 2px solid transparent; }
-nav a:hover { color: var(--ink); }
-nav a.active { color: var(--ink); border-bottom-color: var(--cobalt); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+.name { white-space: nowrap; display: flex; align-items: center; gap: .6rem; font-weight: 750; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+.logo {
+  display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 9px;
+  background: var(--accent); color: #fff; font-size: .8rem; font-weight: 800; letter-spacing: .02em;
+}
+nav { display: flex; gap: .4rem; }
+nav a { color: var(--ink-soft); text-decoration: none; font-weight: 600; padding: .4rem .85rem; border-radius: 8px; }
+nav a:hover { background: var(--paper-deep); color: var(--ink); }
+nav a.active { background: var(--ink); color: #fff; }
 
-main { min-height: 70vh; padding-bottom: 4rem; }
+main { min-height: 70vh; padding-bottom: 5rem; }
 
-.site-footer { border-top: 1px solid var(--rule); padding-block: 1.6rem 2.4rem; color: var(--slate); font-size: .92rem; }
+.site-footer { border-top: 1px solid var(--rule); background: var(--card); color: var(--slate); font-size: .92rem; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.6rem; flex-wrap: wrap; }
 .site-footer p { margin: 0; }
+.links { display: flex; gap: 1.2rem; }
+.links a { color: var(--ink-soft); font-weight: 600; text-decoration: none; }
+.links a:hover { color: var(--cobalt); }
+
+@media (max-width: 520px) {
+  .name-text { display: none; }
+  nav a { padding: .4rem .6rem; }
+}

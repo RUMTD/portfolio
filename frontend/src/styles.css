@@ -1,24 +1,28 @@
 /* Jetons de design : toutes les couleurs passent par ces variables. */
 :root {
-  --paper: #eef1f4;       /* fond gris-bleu clair, celui d'une console d'intégration */
-  --paper-deep: #e3e8ee;
-  --card: #f8fafb;
-  --ink: #17202b;         /* texte */
-  --ink-soft: #3a4656;
-  --slate: #5b6778;       /* texte secondaire */
-  --rule: #d3d9e1;
-  --rule-strong: #aeb7c3;
-  --cobalt: #2a55c9;      /* liens, actif */
-  --pass: #2e8a63;        /* "build vert" = compétence prouvée */
-  --pass-soft: #d6ece2;
-  --pass-ink: #1d5e42;
-  --empty: #d3d9e1;       /* compétence à prouver */
-  --fail: #b3362c;
+  --paper: #f5f7fb;       /* fond de page */
+  --paper-deep: #e9eef6;
+  --card: #ffffff;
+  --ink: #0f172a;         /* texte */
+  --ink-soft: #334155;
+  --slate: #64748b;       /* texte secondaire */
+  --rule: #e2e8f0;
+  --rule-strong: #cbd5e1;
+  --cobalt: #3b5bdb;      /* liens, actif */
+  --accent: linear-gradient(135deg, #4f46e5 0%, #0284c7 55%, #059669 100%);
+  --pass: #059669;        /* "build vert" = compétence prouvée */
+  --pass-soft: #d1fae5;
+  --pass-ink: #065f46;
+  --empty: #e2e8f0;       /* compétence à prouver */
+  --fail: #dc2626;
+  --shadow: 0 1px 2px rgb(15 23 42 / .06), 0 8px 24px -12px rgb(15 23 42 / .18);
+  --shadow-hover: 0 2px 4px rgb(15 23 42 / .08), 0 18px 40px -16px rgb(15 23 42 / .35);
+  --radius: 14px;
 
   color-scheme: light;
   font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink);
   background: var(--paper);
 }
@@ -29,13 +33,38 @@ body { margin: 0; }
 a { color: var(--cobalt); text-underline-offset: .18em; }
 :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 
-.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
 
-.page-head { padding: 3rem 0 1.5rem; }
-.page-head h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.02em; line-height: 1.1; margin: 0 0 .6rem; }
-.page-head p { max-width: 60ch; margin: 0; color: var(--ink-soft); }
+.page-head { padding: 3.5rem 0 1.8rem; }
+.page-head h1 { font-size: clamp(2.1rem, 4vw, 3rem); letter-spacing: -.03em; line-height: 1.08; margin: 0 0 .7rem; }
+.page-head p { max-width: 60ch; margin: 0; color: var(--ink-soft); font-size: 1.08rem; }
 
-.section-title { font-size: 1.1rem; font-weight: 650; margin: 0 0 .6rem; }
+.section-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -.015em; margin: 0 0 1.2rem; }
+
+/* Grille de cartes de projets (accueil et page Projets) */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.4rem; }
+
+/* Petite pastille colorée (blocs RNCP, technologies) */
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .15rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600;
+  background: var(--paper-deep); color: var(--ink-soft); white-space: nowrap;
+}
+
+/* Bouton principal et secondaire */
+.btn {
+  display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-weight: 650; cursor: pointer;
+  padding: .7rem 1.2rem; border-radius: 10px; text-decoration: none; border: 1px solid transparent;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn-primary { background: var(--ink); color: #fff; box-shadow: var(--shadow); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.btn-ghost { background: var(--card); color: var(--ink); border-color: var(--rule-strong); }
+.btn-ghost:hover { border-color: var(--ink); }
+
+/* Apparition douce des pages */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .45s ease both; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
