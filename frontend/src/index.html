@@ -1,17 +1,38 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta property="og:title" content="Ruben Magdiel DJAKOU TCHUETKA — Architecture et développement logiciel">
-  <meta property="og:description" content="Portfolio : conception, développement full stack, CI/CD, cloud et données. RNCP 39765.">
-  <meta property="og:url" content="https://ruben-djakou.netlify.app/">
-  <meta property="og:type" content="website">
-  <meta name="google-site-verification" content="T7Bc6wTF2laHoFeGhePbdhsbYfPjGhnLbigO9s5uLcI" />
   <meta charset="utf-8">
-  <title>Ruben Magdiel DJAKOU TCHUETKA - Architecture et développement logiciel</title>
+  <title>Ruben Magdiel DJAKOU TCHUETKA — Architecture et développement logiciel</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio de Ruben Magdiel DJAKOU TCHUETKA, étudiant en architecture et développement logiciel (RNCP 39765) : conception, développement full stack, CI/CD, cloud et données.">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="description" content="Portfolio de Ruben Magdiel DJAKOU TCHUETKA : études de cas en architecture logicielle, développement Java / Spring Boot et Angular, CI/CD, cloud et données. Titre RNCP 39765.">
+  <meta name="theme-color" content="#0a0d14">
+  <!-- Applique le thème (clair / sombre) avant l'affichage, pour éviter un flash -->
+  <script>
+    try {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <!-- Icônes : onglet, Google, iPhone, Android -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Aperçu quand le lien est partagé (LinkedIn, WhatsApp...) -->
+  <meta property="og:title" content="Ruben Magdiel DJAKOU TCHUETKA — Architecture et développement logiciel">
+  <meta property="og:description" content="Études de cas : conception, développement full stack, CI/CD, cloud et données. RNCP 39765.">
+  <meta property="og:url" content="https://ruben-djakou.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ruben-djakou.netlify.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="google-site-verification" content="T7Bc6wTF2laHoFeGhePbdhsbYfPjGhnLbigO9s5uLcI" />
 </head>
 <body>
   <app-root></app-root>

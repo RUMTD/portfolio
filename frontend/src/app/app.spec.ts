@@ -10,11 +10,11 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('affiche la navigation principale', async () => {
+   it('affiche la navigation principale', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const links = (fixture.nativeElement as HTMLElement).querySelectorAll('nav a');
-    expect(links.length).toBe(2);
+    expect(links.length).toBe(3); // Projets, Compétences, Contact
     expect(links[0].textContent).toContain('Projets');
   });
 });

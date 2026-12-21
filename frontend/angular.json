@@ -26,8 +26,9 @@
               }
             ],
             "styles": [
-              "@fontsource-variable/schibsted-grotesk/index.css",
-              "src/styles.css"
+               "@fontsource-variable/inter/index.css",
+               "@fontsource-variable/jetbrains-mono/index.css",
+               "src/styles.css"
             ]
           },
           "configurations": {

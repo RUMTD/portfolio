@@ -9,6 +9,7 @@ import { ProjectCard } from '../../shared/project-card';
   imports: [ProjectCard, LoadState],
   template: `
     <header class="page-head rise">
+      <p class="eyebrow">Études de cas</p>
       <h1>Projets</h1>
       <p>Chaque projet est raconté comme une étude de cas : le défi, mon rôle, comment ça marche et ce que ça prouve.
          Filtre par bloc de compétences pour voir quels projets le démontrent.</p>
@@ -27,7 +28,7 @@ import { ProjectCard } from '../../shared/project-card';
     @if (projects.hasValue()) {
       <div class="card-grid">
         @for (p of projects.value(); track p.slug; let i = $index) {
-          <app-project-card class="rise" [style.animation-delay.ms]="i * 60" [project]="p" />
+          <app-project-card class="rise" [style.animation-delay.ms]="i * 60" [project]="p" [index]="i + 1" />
         } @empty {
           <p class="empty">Aucun projet ne couvre encore ce bloc. C'est le prochain à construire.</p>
         }
@@ -35,18 +36,17 @@ import { ProjectCard } from '../../shared/project-card';
     }
   `,
   styles: `
-    .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.8rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; }
     button {
       --c: var(--ink);
-      display: inline-flex; align-items: center; gap: .45rem;
-      font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer;
-      background: var(--card); color: var(--ink-soft); border: 1px solid var(--rule-strong);
-      padding: .4rem .85rem; border-radius: 999px; transition: all .15s ease;
+      display: inline-flex; align-items: center; gap: .5rem;
+      font: inherit; font-family: var(--mono); font-size: .78rem; font-weight: 500; cursor: pointer;
+      background: transparent; color: var(--ink-soft); border: 1px solid var(--rule-strong);
+      padding: .42rem .85rem; border-radius: 999px; transition: all .15s ease;
     }
-    button:hover { border-color: var(--c); color: var(--ink); }
-    button[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: #fff; }
-    .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); }
-    button[aria-pressed='true'] .dot { background: #fff; }
+    button:hover { color: var(--ink); background: var(--paper-deep); }
+    button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); }
     .empty { grid-column: 1 / -1; color: var(--slate); padding: 1.4rem 0; }
   `,
 })

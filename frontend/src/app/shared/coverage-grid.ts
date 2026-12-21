@@ -33,14 +33,14 @@ import { CompetenceBlock } from '../core/models';
       color: inherit; text-decoration: none; padding: .25rem .4rem; margin: 0 -.4rem; border-radius: 4px;
     }
     .row:hover, .row:focus-visible { background: var(--paper-deep); }
-    .code { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .code { font-family: var(--mono); font-size: .85rem; color: var(--ink); }
     .count { color: var(--slate); font-variant-numeric: tabular-nums; text-align: right; font-size: .9rem; }
     .cells { display: grid; grid-template-columns: repeat(7, minmax(0, 1.35rem)); gap: 4px; }
     .cell {
-      aspect-ratio: 1; border-radius: 2px;
-      background: var(--empty); box-shadow: inset 0 0 0 1px rgb(23 32 43 / .06);
+      aspect-ratio: 1; border-radius: 3px;
+      background: var(--empty);
     }
-    .cell.on { background: var(--pass); }
+    .cell.on { background: var(--pass); box-shadow: 0 0 10px var(--glow-pass); }
     figcaption { margin-top: .6rem; color: var(--slate); font-size: .95rem; }
   `,
 })
